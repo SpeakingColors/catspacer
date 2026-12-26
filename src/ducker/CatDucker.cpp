@@ -312,7 +312,7 @@ std::vector<catfx::PanelSpec> CatDucker::panels() const
 void CatDucker::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r)
 {
     using namespace catfx::viz;
-    g.setFont(juce::FontOptions(11.f));
+    g.setFont(theme::font(11.f));
     if (idx == 0)
     {
         const float range = std::max(3.f, get("range"));
@@ -321,7 +321,7 @@ void CatDucker::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r)
         g.setColour(bg().brighter(0.04f)); g.fillRect(p);
         freqAxis(g, p, 30.f, 20000.f);
         // left axis: 0 dB in the centre, cut applied below it
-        g.setFont(juce::FontOptions(10.f));
+        g.setFont(theme::font(9.5f));
         for (float v = 0.f; v <= range + 0.01f; v += (range > 18.f ? 12.f : 6.f))
         {
             const float y = cy + v / range * (p.getBottom() - cy);
@@ -340,7 +340,7 @@ void CatDucker::paintPanel(int idx, juce::Graphics& g, juce::Rectangle<float> r)
         for (int b = 0; b < kBands; ++b) { const float y = cy + juce::jlimit(0.f, range, vCut[b].load()) / range * (p.getBottom() - cy); b ? cut.lineTo(xAt(b), y) : cut.startNewSubPath(xAt(b), y); }
         g.setColour(juce::Colours::white); g.strokePath(cut, juce::PathStrokeType(2.2f));
         for (float hz : { get("lo"), get("hi") }) { const float x = freqToX(hz, p, 30.f, 20000.f); g.setColour(accent().withAlpha(0.7f)); g.drawVerticalLine((int) x, p.getY(), p.getBottom()); }
-        g.setFont(juce::FontOptions(11.f)); g.setColour(dim());
+        g.setFont(theme::font(11.f)); g.setColour(dim());
         if (hasSc.load())
         {
             int x = (int) p.getX() + 8;
